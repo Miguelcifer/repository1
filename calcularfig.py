@@ -6,9 +6,9 @@ print("archivo leido")
 for index, row in df.interrows():
 	if row.FIGURA=='r':
 		area, perimetro= figuras.rectangulo(row.MEDIDA1, row.MEDIDA2)
-		elif row.FIGURA=='t':
+	elif row.FIGURA=='t':
 		area, perimetro= figuras.triangulo(row.MEDIDA1, row.MEDIDA2)
-		else:
+	else:
 		area, perimetro=figuras.circulo(row.MEDIDA1)
 	
 
