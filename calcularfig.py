@@ -1,14 +1,17 @@
 
-import pandas as pd
+import pandas as pd     #pip install pandas
 import figuras
-df= pd.read_csv("figuras.csv")
-print("archivo leido")
-for index, row in df.interrows():
-	if row.FIGURA=='r':
-		area, perimetro= figuras.rectangulo(row.MEDIDA1, row.MEDIDA2)
-	elif row.FIGURA=='t':
-		area, perimetro= figuras.triangulo(row.MEDIDA1, row.MEDIDA2)
-	else:
-		area, perimetro=figuras.circulo(row.MEDIDA1)
-	
 
+df = pd.read_csv("figuras.csv")
+print("El archivo ha sido leido")
+
+for index, row in df.iterrows():
+    figura = row.FIGURA
+    medida1, medida2 = row.MEDIDA1, row.MEDIDA2
+    if figura == 'c':
+        area, perimetro = figuras.circulo(medida1)
+    elif figura == 'r':
+        area, perimetro = figuras.rectangulo(medida1, medida2)
+    else:
+        area, perimetro = figuras.triangulo(medida1, medida2)
+    print(f"{index}: El área del {figura=='c' and "círculo" or figura=="r" and "rectángulo" or "triángulo"} es {round(area, 3)} y su perímetro es {round(perimetro, 3)}")
